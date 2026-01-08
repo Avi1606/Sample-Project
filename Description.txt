@@ -1,0 +1,7 @@
+Enforce Strict Version Specifiers (DEP006) for Dependency Declarations
+
+Language: python
+Category: feature_request
+Difficulty: medium
+
+Deptry lacks a rule to flag dependencies with loose version specifiers (>=, >, <, <=, !=), which create supply chain risks and non-reproducible builds. Add a DEP006 rule that detects these loose specifiers across all dependency sources and extends the Dependency class with a `requirement_spec` field. Treat `==` (including wildcard forms like `==1.0.*`) and `~=` as allowed. Ensure the rule integrates with existing ignore mechanisms. Name the finder `DEP006LooseVersionViolationsFinder` and the violation `DEP006LooseVersionViolation`, both exported from `deptry.violations`. The violation must have `error_code = "DEP006"`, accept the specifier in its constructor, expose it as a `specifier` attribute, and return a message containing the package name and specifier from `get_error_message()`. Represent an absent specifier as `None` for unconstrained `requirements.txt` entries; for PEP 621 entries the absence may be `None` or an empty string.
